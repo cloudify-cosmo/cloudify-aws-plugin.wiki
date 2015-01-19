@@ -27,6 +27,8 @@ This is an AWS EC2 Classic Instance. A basic virtual machine. Depends on a key p
   * resource_id: A string. The resource_id, if known (usually only known when using existing resource).
   * attributes: key-value parameters as described in: [boto.ec2.connecton.EC2Connection.run_instances](http://boto.readthedocs.org/en/latest/ref/ec2.html#boto.ec2.connection.EC2Connection.run_instances)
     * ami_image_id and instance_type are also defined here. Doing so will not cause and error, but it will be overwritten by the required properties ami_image_id and instance_type.
+    * key_name: The name of a key pair with which to launch the instance.
+    * security_groups: __required__ A comma separated string of security group names to connect to this server.
 * interfaces:
   * cloudify.interfaces.lifecycle:
     * create: Creates and starts an instance.
@@ -90,3 +92,25 @@ An Elastic IP that you can provision in your account.
     * delete: Release an Elastic IP in your account.
   * cloudify.interfaces.validation:
     * creation_validation: Validates that the resource was created.
+
+# Relationship Types
+
+## cloudify.aws.relationships.instance_connected_to_security_group
+
+Use this to connect a security group to an instance.
+
+* derived_from: cloudify.relationships.contained_in
+  * source_interfaces
+    * cloudify.interfaces.relationship_lifecycle
+      * establish: This attaches the security group to an existing instance.
+      * unlink: This detaches the security group from an instance.
+
+## cloudify.aws.relationships.instance_connected_to_elastic_ip
+
+Use this to connect a Security Group to an existing instance.
+
+* derived_from: cloudify.relationships.connected_to
+  * source_interfaces:
+    * cloudify.interfaces.relationship_lifecycle:
+      * establish: Attach an Elastic IP to an existing Instance.
+      * unlink: Detach an Elastic IP from an existing Instance.
