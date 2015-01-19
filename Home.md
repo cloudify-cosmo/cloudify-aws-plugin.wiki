@@ -107,7 +107,7 @@ Use this to connect a security group to an instance.
 
 ## cloudify.aws.relationships.instance_connected_to_elastic_ip
 
-Use this to connect a Security Group to an existing instance.
+Adds a rule to a security group.
 
 * derived_from: cloudify.relationships.connected_to
   * source_interfaces:
