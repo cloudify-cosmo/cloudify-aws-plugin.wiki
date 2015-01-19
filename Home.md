@@ -34,7 +34,7 @@ This is an AWS EC2 Classic Instance. A basic virtual machine. Depends on a key p
     * stop: Stops an instance.
     * delete: Deletes and instance.
   * cloudify.interfaces.validation:
-    * creation: Verifies that an instance is created.
+    * creation_validation: Validates that the resource was created.
 
 ## cloudify.aws.nodes.SecurityGroup
 
@@ -56,7 +56,7 @@ This is a Security Group. It requires at least on rule, composed of an ip protoc
     * create: Creates a security group.
     * delete: Deletes a security group.
   * cloudify.interfaces.validation:
-    * creation: Validates that a group was created.
+    * creation_validation: Validates that the resource was created.
 
 ## cloudify.aws.nodes.KeyPair
 
@@ -73,4 +73,20 @@ A key pair. You will use this to authenticate with a server instead of user name
     * create: Create a key pair. Used during the install workflow.
     * delete: Delete a key pair. Used during the uninstall workflow.
   * cloudify.interfaces.validation:
-    * creation: Validates that a key pair was created.
+    * creation_validation: Validates that the resource was created.
+
+##   cloudify.aws.nodes.ElasticIP:
+
+An Elastic IP that you can provision in your account.
+
+* derived_from: cloudify.nodes.VirtualIP
+* properties:
+  * elasticip: The IP. You can provide if using external resource.
+  * use_external_resource
+  * resource_id
+* interfaces:
+  * cloudify.interfaces.lifecycle:
+    * create: Allocate an Elastic IP in your account.
+    * delete: Release an Elastic IP in your account.
+  * cloudify.interfaces.validation:
+    * creation_validation: Validates that the resource was created.
